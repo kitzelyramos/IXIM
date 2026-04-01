@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pedidos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>IXIM</h1>
+        <p>El sabor que nos une como tierra</p>
+    </header>
+
+    <main class="container">
+        <section class="seccion-box">
+            <h2>Selecciona tus productos</h2>
+            <div class="input-group">
+                <label for="producto">Producto:</label>
+                <select id="producto">
+                    <option value="Pozol con Cacao" data-precio="35">Pozol con Cacao - $35</option>
+                    <option value="Pozol Blanco" data-precio="25">Pozol Blanco - $25</option>
+                    <option value="Pozol con Cacahuate" data-precio="30">Pozol con Cacahuate - $30</option>
+                    <option value="Dulce de Coco 100g" data-precio="30">Dulce de Coco 100g - $30</option>
+                    <option value="Dulce de Nance 200g" data-precio="30">Dulce de Nance 200g - $30</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="cantidad">Cantidad:</label>
+                <input type="number" id="cantidad" min="1" value="1">
+            </div>
+
+            <button type="button" class="btn-agregar" onclick="agregarAlCarrito()">+ Agregar al Pedido</button>
+        </section>
+
+        <section class="seccion-box">
+            <h3>Tu Pedido Actual</h3>
+            <ul id="listaCarrito">
+                <p style="color: #999; text-align: center;">El carrito está vacío</p>
+            </ul>
+            <div class="total-box">
+                <span>Total estimado:</span>
+                <strong id="totalText">$0.00 MXN</strong>
+            </div>
+        </section>
+
+        <section class="seccion-box">
+            <div class="input-group">
+                <label for="nombre">¿Quién recibe el pedido?</label>
+                <input type="text" id="nombre" placeholder="Ingresa tu nombre completo" required>
+            </div>
+            
+            <button type="button" class="btn-pagar" onclick="irAPagar()">
+                Pagar con Tarjeta (VISA/Mastercard)
+            </button>
+            <p class="nota-seguridad">🔒 Pago 100% seguro a través de plataforma bancaria.</p>
+        </section>
+    </main>
+
+    <script>
+        let carrito = [];
+        let totalGeneral = 0;
+
+        function agregarAlCarrito() {
+            const select = document.getElementById('producto');
+            const nombreProd = select.value;
+            const precio = parseFloat(select.options[select.selectedIndex].getAttribute('data-precio'));
+            const cantidad = parseInt(document.getElementById('cantidad').value);
+
+            if (cantidad < 1) return;
+
+            const subtotal = precio * cantidad;
+            carrito.push({ nombreProd, cantidad, subtotal });
+            actualizarVistaCarrito();
+        }
+
+        function actualizarVistaCarrito() {
+            const lista = document.getElementById('listaCarrito');
+            lista.innerHTML = "";
+            totalGeneral = 0;
+
+            if(carrito.length === 0) {
+                lista.innerHTML = '<p style="color: #999; text-align: center;">El carrito está vacío</p>';
+            }
+
+            carrito.forEach((item, index) => {
+                totalGeneral += item.subtotal;
+                lista.innerHTML += `
+                    <li>
+                        <span>${item.cantidad}x ${item.nombreProd}</span>
+                        <span>$${item.subtotal} <button class="btn-borrar" onclick="eliminarDelCarrito(${index})">✕</button></span>
+                    </li>`;
+            });
+
+            document.getElementById('totalText').innerText = `$${totalGeneral.toFixed(2)} MXN`;
+        }
+
+        function eliminarDelCarrito(index) {
+            carrito.splice(index, 1);
+            actualizarVistaCarrito();
+        }
+
+        function irAPagar() {
+            const nombre = document.getElementById('nombre').value;
+            
+            if (carrito.length === 0) {
+                alert("Primero agrega productos a tu pedido.");
+                return;
+            }
+            if (nombre.trim() === "") {
+                alert("Por favor, ingresa tu nombre.");
+                return;
+            }
+
+            // --- CONFIGURACIÓN ---
+            const miTelefono = "529371105571"; // Cambia por tu número (ej: 52 + tu número)
+            const linkDePago = "https://link.mercadopago.com.mx/ixim38"; // Cambia por tu Link de Mercado Pago o PayPal
+
+            // 1. Crear el resumen para WhatsApp
+            let resumenPedido = "";
+            carrito.forEach(item => {
+                resumenPedido += `- ${item.cantidad}x ${item.nombreProd}%0A`;
+            });
+
+            const mensaje = `*NUEVO PEDIDO POR PAGAR*%0A` +
+                            `*Cliente:* ${nombre}%0A` +
+                            `*Productos:*%0A${resumenPedido}` +
+                            `*Total:* $${totalGeneral} MXN%0A%0A` +
+                            `_El cliente ya tiene el link para pagar con tarjeta._`;
+            
+            // 2. Abrir WhatsApp y el link de pago
+            window.open(`https://api.whatsapp.com/send?phone=${miTelefono}&text=${mensaje}`, '_blank');
+            window.location.href = linkDePago; // Redirige al cliente al pago
+        }
+    </script>
+</body>
+</html>

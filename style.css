@@ -1,0 +1,110 @@
+/* Estilos generales optimizados para móvil */
+* { box-sizing: border-box; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    margin: 0;
+    background-color: #f7f3f0;
+    color: #4e342e;
+    line-height: 1.6;
+}
+
+header {
+    background-color: #5d4037;
+    color: white;
+    text-align: center;
+    padding: 25px 10px;
+}
+
+.container {
+    max-width: 450px;
+    margin: auto;
+    padding: 15px;
+}
+
+.seccion-box {
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+    margin-bottom: 20px;
+}
+
+h2, h3 { margin-top: 0; text-align: center; }
+
+.input-group { margin-bottom: 15px; }
+
+label { display: block; font-weight: bold; margin-bottom: 5px; }
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 16px; /* Evita zoom molesto en móviles */
+}
+
+.btn-agregar {
+    width: 100%;
+    padding: 12px;
+    background-color: #8d6e63;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Estilo del Carrito */
+#listaCarrito {
+    list-style: none;
+    padding: 0;
+    border-top: 1px solid #eee;
+}
+
+#listaCarrito li {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+.btn-borrar {
+    background: #ffecb3;
+    color: #5d4037;
+    border: none;
+    border-radius: 5px;
+    padding: 2px 8px;
+    margin-left: 10px;
+}
+
+.total-box {
+    text-align: center;
+    padding: 15px;
+    background: #f1f8e9;
+    border-radius: 8px;
+    margin-top: 15px;
+    font-size: 1.2rem;
+}
+
+/* Botón de Pago VISA */
+.btn-pagar {
+    width: 100%;
+    padding: 18px;
+    background-color: #009ee3; /* Color Mercado Pago */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,158,227,0.3);
+}
+
+.nota-seguridad {
+    font-size: 0.8rem;
+    text-align: center;
+    color: #777;
+    margin-top: 10px;
+}
